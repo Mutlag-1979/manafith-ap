@@ -9,9 +9,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="منافذ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
 body{margin:0;font:14px system-ui,sans-serif}
@@ -218,7 +215,7 @@ textarea.ctl{resize:vertical;min-height:96px}
           <h1 id="h-browse">إعلانات المنافذ القريبة منك</h1>
           <p>عروض مطاعم ومقاهٍ وفنادق ومراكز صحية وشركات في مكان واحد.</p>
         </div>
-        <div class="note">الإعلانات المعروضة أمثلة تجريبية لتوضيح فكرة المنصة.</div>
+        <div class="note">بعض الإعلانات المعروضة أمثلة تجريبية لتوضيح فكرة المنصة.</div>
         <div class="filters">
           <div class="search">
             <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -351,7 +348,7 @@ textarea.ctl{resize:vertical;min-height:96px}
 document.documentElement.dir='rtl';document.documentElement.lang='ar';
 var DAY=864e5, KEY='manafith-v1';
 var CATS=[['restaurant','مطاعم'],['cafe','مقاهي'],['hotel','فنادق'],['health','مراكز صحية'],['company','شركات ومؤسسات'],['retail','تجزئة وخدمات']];
-var CITIES=['الرياض','جدة','الدمام','الخبر','مكة المكرمة','المدينة المنورة','أبها'];
+var CITIES=['الرياض','جدة','الدمام','الخبر','مكة المكرمة','المدينة المنورة','أبها','الطائف'];
 var WD=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 var IC={
   pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
@@ -383,7 +380,9 @@ function seed(){
     a({biz:'محمصة الغيمة',cat:'cafe',city:'الرياض',title:'حبوب مختصة 250 جم',desc:'تحميص طازج كل أسبوع مع طحن حسب طريقة التحضير التي تفضلها.',offerType:'price',offerValue:45,phone:'050 000 0109',ago:8,left:25,views:390,saves:33,contacts:10,daily:[0,0,0,0,0,0,0]}),
     a({biz:'عيادات سمايل',cat:'health',city:'أبها',title:'تنظيف الأسنان مع الفحص',desc:'جلسة تنظيف وتلميع مع فحص شامل وتقرير بالحالة.',offerType:'price',offerValue:150,phone:'050 000 0110',ago:2,left:18,views:340,saves:19,contacts:8,daily:[0,0,0,0,0,0,0]}),
     a({biz:'مكتب الرؤية للمحاسبة',cat:'company',city:'مكة المكرمة',title:'تأسيس سجل تجاري',desc:'إنهاء إجراءات التأسيس للمنشآت الصغيرة مع متابعة حتى الاستلام.',offerType:'special',offerValue:0,phone:'050 000 0111',ago:10,left:13,views:205,saves:9,contacts:5,daily:[0,0,0,0,0,0,0]}),
-    a({biz:'عطور الندى',cat:'retail',city:'الرياض',title:'خصم على العطور الشرقية',desc:'تشكيلة مختارة من العود والدهن مع تغليف هدايا مجاني.',offerType:'discount',offerValue:15,phone:'050 000 0112',ago:1,left:10,views:480,saves:36,contacts:14,daily:[0,0,0,0,0,0,0]})
+    a({biz:'عطور الندى',cat:'retail',city:'الرياض',title:'خصم على العطور الشرقية',desc:'تشكيلة مختارة من العود والدهن مع تغليف هدايا مجاني.',offerType:'discount',offerValue:15,phone:'050 000 0112',ago:1,left:10,views:480,saves:36,contacts:14,daily:[0,0,0,0,0,0,0]}),
+    a({biz:'مخبز التنور الذهبي',cat:'restaurant',city:'الرياض',title:'فطور الجمعة العائلي',desc:'تشكيلة مخبوزات طازجة مع الجبن والعسل والشاي، تكفي ثلاثة أشخاص.',offerType:'discount',offerValue:25,phone:'050 000 0113',plan:'featured',ago:0,left:14,views:0,saves:0,contacts:0,daily:[0,0,0,0,0,0,0]}),
+    a({biz:'زبد اللوز السعودي',cat:'retail',city:'الطائف',title:'اشترِ 3 عبوات والرابعة مجانًا',desc:'زبد لوز سعودي طبيعي 100% وغني بالبروتين. العبوة الواحدة 30 ريال. عرض خاص لسفير الطائف، وللحصول عليه أرسل صورة الشاشة على الواتساب.',offerType:'special',offerValue:0,phone:'053 630 0221',ago:0,left:14,views:0,saves:0,contacts:0,daily:[0,0,0,0,0,0,0]})
   ];
 }
 function load(){
@@ -608,13 +607,6 @@ window.addEventListener('hashchange',route);
 buildFilters();
 route();
 })();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').catch(function () {});
-  });
-}
 </script>
 </body>
 </html>
